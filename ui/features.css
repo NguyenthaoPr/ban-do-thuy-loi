@@ -1,0 +1,1196 @@
+  /* NÂNG CẤP PRESENTATION: không thay đổi DOM/GIS/KMZ. */
+  .tl-popup-v3 {
+    background:rgba(255,255,255,.985);
+    border:1px solid rgba(180,205,225,.72);
+    box-shadow:0 18px 46px rgba(5,25,45,.24),0 4px 12px rgba(5,25,45,.10);
+    backdrop-filter:blur(10px);
+  }
+  .tl-popup-v3 .tl-popup-header {
+    position:relative;
+    overflow:hidden;
+    background:linear-gradient(135deg,var(--header-bg,#0b3153),#08243c);
+  }
+  .tl-popup-v3 .tl-popup-header::after {
+    content:""; position:absolute; width:130px; height:130px; right:-54px; top:-74px;
+    border-radius:50%; background:rgba(255,255,255,.09); pointer-events:none;
+  }
+  .tl-popup-v3 .tl-popup-name { font-weight:850; letter-spacing:-.15px; }
+  .tl-popup-v3 .tl-popup-source-ai {
+    background:linear-gradient(135deg,#0ea5e9,#0284c7);
+    color:#fff; border-color:transparent; box-shadow:0 3px 9px rgba(2,132,199,.22);
+  }
+  .tl-popup-v3 .tl-live-card[data-tl-live="ready"] {
+    border-color:#cfe5f4;
+    background:linear-gradient(180deg,#ffffff,#f7fbfe);
+  }
+  .tl-popup-v3 .tl-live-status {
+    border-radius:10px; padding:6px 8px; margin-bottom:6px;
+    background:#eff8ff; color:#075985; border:1px solid #d9edf9;
+    font-size:9px; font-weight:800;
+  }
+  .tl-popup-v3 .tl-live-grid { margin-top:6px; }
+  .tl-popup-v3 .tl-live-item { border:1px solid #e6eef5; background:#fff; }
+  .tl-rain-chart-wrap {
+    margin:8px 0 9px; padding:8px 9px 5px; border-radius:13px;
+    background:linear-gradient(180deg,#f8fcff,#f4f9fc); border:1px solid #e1edf5;
+  }
+  .tl-rain-chart-title {
+    display:flex; align-items:center; justify-content:space-between; gap:8px;
+    margin-bottom:1px; font-size:9px; font-weight:800; color:#52697c;
+  }
+  .tl-rain-chart-title strong { font-size:10px; color:#0369a1; }
+  .tl-rain-chart { width:100%; height:76px; display:block; overflow:visible; }
+  .tl-popup-v3 .tl-live-note {
+    margin-top:7px; padding:7px 8px; border-radius:10px;
+    background:#f7fafc; border:1px solid #edf2f6; color:#718096;
+    line-height:1.45;
+  }
+  @media(max-width:600px){
+    .tl-popup-v3 { width:min(360px,93vw); max-height:69vh; }
+    .tl-rain-chart { height:70px; }
+  }
+  /* Z–F–V–Q standalone: chỉ bổ sung presentation cho hồ chứa. */
+  .tl-reservoir-section { margin: 0 0 10px; }
+  .tl-reservoir-card {
+    padding: 9px; border: 1px solid #dce8f2; border-radius: 14px;
+    background: #fbfdff; box-shadow: 0 3px 12px rgba(15,39,66,.04);
+  }
+  .tl-reservoir-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
+  .tl-reservoir-item { min-width:0; padding:8px 9px; border:1px solid #e7eef4; border-radius:11px; background:#fff; }
+  .tl-reservoir-label { font-size:8px; line-height:1.2; color:#78909c; font-weight:800; text-transform:uppercase; letter-spacing:.25px; }
+  .tl-reservoir-value { margin-top:3px; font-size:16px; line-height:1.05; color:#0b2a44; font-weight:850; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .tl-reservoir-unit { margin-left:3px; font-size:9px; font-weight:700; color:#64748b; }
+  .tl-reservoir-note { display:flex; flex-wrap:wrap; gap:5px 8px; margin-top:7px; padding-top:7px; border-top:1px solid #edf2f6; color:#64748b; font-size:8px; line-height:1.4; }
+  .tl-reservoir-note strong { color:#52697c; }
+  .tl-reservoir-loading,.tl-reservoir-error { padding:8px 9px; border-radius:10px; font-size:9px; line-height:1.4; }
+  .tl-reservoir-loading { color:#52697c; background:#f4f7fa; }
+  .tl-reservoir-error { color:#9a3412; background:#fff7ed; }
+  .tl-reservoir-status { display:inline-flex; align-items:center; gap:4px; margin-top:6px; padding:3px 7px; border-radius:999px; font-size:8px; font-weight:800; }
+  .tl-reservoir-status.live { background:#ecfdf5; color:#047857; }
+  .tl-reservoir-status.warn { background:#fffbeb; color:#92400e; }
+  .tl-reservoir-retry { margin-top:6px; width:100%; border:1px solid #b9d3ea; border-radius:9px; background:#fff; color:#1565c0; padding:6px 8px; font-size:9px; font-weight:800; cursor:pointer; }
+  @media(max-width:600px){ .tl-reservoir-card{padding:8px;border-radius:13px}.tl-reservoir-item{padding:7px 8px}.tl-reservoir-value{font-size:15px}.tl-reservoir-unit{font-size:8px} }
+  @media(max-width:380px){ .tl-reservoir-grid{gap:5px}.tl-reservoir-value{font-size:14px} }
+    /* Popup hiện đại */
+    .tl-popup-container {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      width: 100%;
+      max-width: 340px;
+      min-width: 260px;
+      background: #ffffff;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+      line-height: 1.5;
+      color: #0b2a44;
+      transition: all 0.2s ease;
+    }
+    .tl-popup-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px 12px;
+      background: var(--header-bg, #0b3153);
+      color: #ffffff;
+    }
+    .tl-popup-icon {
+      width: 40px;
+      height: 40px;
+      min-width: 40px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10);
+    }
+    .tl-popup-title-group {
+      flex: 1;
+      min-width: 0;
+    }
+    .tl-popup-name {
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.25;
+      word-break: break-word;
+      letter-spacing: 0.2px;
+    }
+    .tl-popup-badge {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      opacity: 0.75;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 2px 10px;
+      border-radius: 12px;
+    }
+    .tl-popup-body {
+      padding: 12px 16px 14px;
+    }
+    .tl-popup-status {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: #f1f6fa;
+      margin-bottom: 12px;
+      border-left: 4px solid var(--status-color, #10b981);
+    }
+    .tl-popup-status-dot {
+      width: 12px;
+      height: 12px;
+      min-width: 12px;
+      border-radius: 50%;
+      background: var(--status-color, #10b981);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+    }
+    .tl-popup-status-text {
+      font-size: 13px;
+      font-weight: 700;
+      color: #0b2a44;
+    }
+    .tl-popup-status-label {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: #6b7f8f;
+      letter-spacing: 0.3px;
+    }
+    .tl-popup-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .tl-popup-item {
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 8px 10px;
+      border: 1px solid #edf2f6;
+    }
+    .tl-popup-item-label {
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #78909c;
+      letter-spacing: 0.3px;
+    }
+    .tl-popup-item-value {
+      font-size: 13px;
+      font-weight: 700;
+      color: #0b2a44;
+      margin-top: 2px;
+      word-break: break-word;
+    }
+    .tl-popup-btn-google {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 11px 0;
+      border: 2px solid #1a73e8;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-decoration: none;
+      background: #ffffff;
+      color: #1a73e8;
+      box-shadow: 0 2px 8px rgba(26, 115, 232, 0.20);
+    }
+    .tl-popup-btn-google:active {
+      transform: scale(0.97);
+    }
+    .tl-popup-btn-google:hover {
+      background: #f0f7ff;
+    }
+    .tl-popup-toggle {
+      width: 100%;
+      padding: 9px 0;
+      border: 0;
+      border-radius: 12px;
+      background: #eef6ff;
+      color: #1565C0;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s;
+      margin-top: 4px;
+    }
+    .tl-popup-toggle:active {
+      background: #dbeafe;
+    }
+    .tl-popup-detail {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #e9edf2;
+    }
+    .tl-popup-detail.open {
+      display: block;
+    }
+    .tl-popup-detail-title {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #78909c;
+      letter-spacing: 0.4px;
+      margin-bottom: 6px;
+    }
+    .tl-popup-detail-content {
+      padding: 10px 12px;
+      background: #f8fafc;
+      border-radius: 12px;
+      border: 1px solid #e9edf2;
+      font-size: 12px;
+      line-height: 1.55;
+      color: #334e66;
+      max-height: 180px;
+      overflow-y: auto;
+      word-break: break-word;
+    }
+    .tl-popup-detail-content table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+    }
+    .tl-popup-detail-content table td,
+    .tl-popup-detail-content table th {
+      padding: 4px 6px;
+      border: 1px solid #dce3ea;
+      text-align: left;
+    }
+    .tl-popup-detail-content table th {
+      background: #eef3f7;
+      font-weight: 700;
+    }
+    .tl-popup-footer {
+      padding: 8px 16px 10px;
+      background: #f8fafc;
+      border-top: 1px solid #edf2f6;
+      text-align: center;
+      font-size: 9px;
+      font-weight: 600;
+      color: #8a9aa8;
+      letter-spacing: 0.2px;
+    }
+
+    /* =========================================================
+       QUAN TRẮC THỰC TẾ AI_DATA – BỔ SUNG, KHÔNG THAY ĐỔI GIS
+       Nguồn quan trắc trực tiếp từ AI_DATA
+       ========================================================= */
+    .tl-live-card {
+      margin: 10px 0 12px;
+      padding: 10px 11px;
+      border: 1px solid #dce8f2;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #f8fbff 0%, #f2f7fb 100%);
+    }
+    .tl-live-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .tl-live-title {
+      font-size: 11px;
+      font-weight: 800;
+      color: #0b3153;
+      letter-spacing: .35px;
+      text-transform: uppercase;
+    }
+    .tl-live-updated {
+      font-size: 9px;
+      color: #78909c;
+      white-space: nowrap;
+    }
+    .tl-live-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .tl-live-item {
+      padding: 7px 8px;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1px solid #e7eef4;
+    }
+    .tl-live-label {
+      font-size: 9px;
+      color: #78909c;
+      font-weight: 700;
+    }
+    .tl-live-value {
+      margin-top: 2px;
+      font-size: 12px;
+      color: #0b2a44;
+      font-weight: 800;
+      line-height: 1.25;
+      word-break: break-word;
+    }
+    .tl-live-status {
+      margin-bottom: 7px;
+      padding: 7px 8px;
+      border-radius: 10px;
+      background: #ecfdf5;
+      color: #166534;
+      font-size: 10px;
+      line-height: 1.4;
+      font-weight: 700;
+    }
+    .tl-live-status.warning {
+      background: #fffbeb;
+      color: #92400e;
+    }
+    .tl-live-status.danger {
+      background: #fef2f2;
+      color: #991b1b;
+    }
+    .tl-live-status.info {
+      background: #f1f5f9;
+      color: #475569;
+    }
+    .tl-live-note {
+      margin-top: 7px;
+      padding: 6px 8px;
+      border-radius: 9px;
+      background: #eef6ff;
+      color: #155e9a;
+      font-size: 9px;
+      line-height: 1.4;
+    }
+    .tl-live-refresh {
+      margin-top: 7px;
+      width: 100%;
+      border: 1px solid #b9d3ea;
+      border-radius: 9px;
+      background: #ffffff;
+      color: #1565c0;
+      padding: 6px 8px;
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .tl-live-refresh:hover {
+      background: #eef6ff;
+    }
+    .tl-live-loading,
+    .tl-live-error {
+      padding: 8px 9px;
+      border-radius: 10px;
+      font-size: 10px;
+      line-height: 1.4;
+    }
+    .tl-live-loading {
+      color: #52697c;
+      background: #f4f7fa;
+    }
+    .tl-live-error {
+      color: #9a3412;
+      background: #fff7ed;
+    }
+    @media (max-width: 600px) {
+      .tl-live-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .tl-live-value {
+        font-size: 11px;
+      }
+    }
+
+    /* =========================================================
+       THỜI TIẾT THEO TỌA ĐỘ – BỔ SUNG, KHÔNG THAY ĐỔI GIS
+       ========================================================= */
+    .tl-weather-card {
+      margin: 10px 0 12px;
+      padding: 10px 11px;
+      border: 1px solid #dce8f2;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #f8fbff 0%, #f2f7fb 100%);
+    }
+    .tl-weather-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .tl-weather-title {
+      font-size: 11px;
+      font-weight: 800;
+      color: #0b3153;
+      letter-spacing: .35px;
+      text-transform: uppercase;
+    }
+    .tl-weather-update {
+      font-size: 9px;
+      color: #78909c;
+      white-space: nowrap;
+    }
+    .tl-weather-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .tl-weather-item {
+      padding: 7px 8px;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1px solid #e7eef4;
+    }
+    .tl-weather-label {
+      font-size: 9px;
+      color: #78909c;
+      font-weight: 700;
+    }
+    .tl-weather-value {
+      margin-top: 2px;
+      font-size: 12px;
+      color: #0b2a44;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+    .tl-weather-forecast {
+      margin-top: 7px;
+      padding: 7px 8px;
+      border-radius: 10px;
+      background: #eef6ff;
+      color: #155e9a;
+      font-size: 10px;
+      line-height: 1.4;
+    }
+    .tl-weather-loading,
+    .tl-weather-error {
+      padding: 8px 9px;
+      border-radius: 10px;
+      font-size: 11px;
+      line-height: 1.4;
+    }
+    .tl-weather-loading {
+      color: #52697c;
+      background: #f4f7fa;
+    }
+    .tl-weather-error {
+      color: #9a3412;
+      background: #fff7ed;
+    }
+    .tl-weather-retry {
+      margin-top: 7px;
+      width: 100%;
+      border: 1px solid #b9d3ea;
+      border-radius: 9px;
+      background: #ffffff;
+      color: #1565c0;
+      padding: 6px 8px;
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .tl-weather-retry:hover {
+      background: #eef6ff;
+    }
+
+
+    /* =========================================================
+       POPUP V2 – NÂNG CẤP PRESENTATION, KHÔNG ĐỔI DATA ENGINE
+       ========================================================= */
+    .tl-popup-v2 {
+      max-height: min(76vh, 680px);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tl-popup-v2 .tl-popup-body {
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+    }
+
+    .tl-popup-section {
+      margin: 0 0 10px;
+    }
+
+    .tl-popup-section-head {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 28px;
+      margin-bottom: 6px;
+      padding: 0 2px;
+      color: #0b3153;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .3px;
+      text-transform: uppercase;
+    }
+
+    .tl-popup-section-head > span:first-child {
+      font-size: 13px;
+    }
+
+    .tl-popup-source-badge {
+      margin-left: auto;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: #eaf3ff;
+      color: #1565c0;
+      font-size: 8px;
+      font-weight: 800;
+      letter-spacing: .2px;
+    }
+
+    .tl-popup-source-badge.weather {
+      background: #eef8ff;
+      color: #1670a8;
+    }
+
+    .tl-popup-live-section .tl-live-card,
+    .tl-popup-weather-section .tl-weather-card {
+      margin: 0;
+    }
+
+    .tl-popup-grid-core {
+      margin-bottom: 0;
+    }
+
+    .tl-popup-operation {
+      padding: 8px 10px;
+      border: 1px solid #e7eef4;
+      border-radius: 12px;
+      background: #f8fafc;
+    }
+
+    .tl-popup-operation-row {
+      display: flex;
+      gap: 8px;
+      padding: 5px 0;
+      border-bottom: 1px solid #e9eff4;
+      font-size: 10px;
+      line-height: 1.4;
+    }
+
+    .tl-popup-operation-row:last-child {
+      border-bottom: 0;
+    }
+
+    .tl-popup-operation-label {
+      flex: 0 0 76px;
+      color: #78909c;
+      font-weight: 700;
+    }
+
+    .tl-popup-operation-value {
+      min-width: 0;
+      flex: 1;
+      color: #0b2a44;
+      font-weight: 700;
+      word-break: break-word;
+    }
+
+    .tl-popup-actions-section {
+      margin-top: 2px;
+    }
+
+    .tl-popup-action-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .tl-popup-action {
+      min-height: 42px;
+      padding: 7px 6px;
+      border: 1px solid #dce8f2;
+      border-radius: 11px;
+      background: #ffffff;
+      color: #0b3153;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      text-decoration: none;
+      font-size: 10px;
+      font-weight: 800;
+      line-height: 1.15;
+      text-align: center;
+      cursor: pointer;
+      transition: background .15s ease, border-color .15s ease, transform .05s ease;
+      box-sizing: border-box;
+    }
+
+    .tl-popup-action:hover {
+      background: #f5f9ff;
+      border-color: #b9d3ea;
+    }
+
+    .tl-popup-action:active {
+      transform: translateY(1px);
+    }
+
+    .tl-popup-action .action-icon {
+      font-size: 14px;
+      flex: none;
+    }
+
+    .tl-popup-action-google {
+      border-color: #9fc7f4;
+      color: #1a73e8;
+    }
+
+    .tl-popup-action-refresh {
+      border-color: #a8d5c1;
+      color: #087f5b;
+    }
+
+    .tl-popup-action-report {
+      border-color: #c8b7f2;
+      color: #6d28d9;
+    }
+
+    .tl-popup-action-map {
+      border-color: #b9d3ea;
+      color: #155e9a;
+    }
+
+    .tl-popup-v2 .tl-popup-toggle {
+      margin-top: 2px;
+    }
+
+    .tl-popup-v2 .tl-popup-detail {
+      margin-bottom: 2px;
+    }
+
+    @media (max-width: 600px) {
+      .tl-popup-v2 {
+        max-height: 72vh;
+      }
+
+      .tl-popup-action {
+        min-height: 40px;
+        font-size: 9px;
+      }
+
+      .tl-popup-operation-row {
+        font-size: 9px;
+      }
+    }
+
+    /* =========================================================
+       POPUP V3 – OPERATIONAL FIRST
+       CHỈ NÂNG CẤP PRESENTATION; KHÔNG ĐỔI DATA/GIS ENGINE
+       ========================================================= */
+    .tl-popup-v3 {
+      width: min(380px, 92vw);
+      max-width: 380px;
+      max-height: min(64vh, 620px);
+      border-radius: 20px;
+    }
+
+    .tl-popup-v3 .tl-popup-body {
+      padding: 10px 12px 12px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+    }
+
+    .tl-popup-v3 .tl-popup-header {
+      padding: 12px 14px;
+      min-height: 62px;
+    }
+
+    .tl-popup-v3 .tl-popup-name {
+      font-size: 15px;
+    }
+
+    .tl-popup-header-meta {
+      margin-top: 3px;
+      font-size: 9px;
+      color: rgba(255,255,255,.78);
+    }
+
+    .tl-popup-v3 .tl-popup-status {
+      margin-bottom: 9px;
+      padding: 8px 10px;
+      border-radius: 14px;
+      box-shadow: 0 2px 8px rgba(15,39,66,.04);
+    }
+
+    .tl-popup-v3 .tl-live-card {
+      margin: 0;
+      padding: 10px;
+      border-radius: 16px;
+      border: 1px solid #dce8f2;
+      background: #fbfdff;
+      box-shadow: 0 4px 14px rgba(15,39,66,.05);
+    }
+
+    .tl-popup-v3 .tl-live-head {
+      margin-bottom: 7px;
+    }
+
+    .tl-popup-v3 .tl-live-title {
+      font-size: 10px;
+    }
+
+    .tl-live-hero {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 4px 2px 2px;
+    }
+
+    .tl-live-hero-label {
+      font-size: 9px;
+      color: #78909c;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .35px;
+      margin-bottom: 2px;
+    }
+
+    .tl-live-hero-value {
+      font-size: 29px;
+      line-height: 1;
+      font-weight: 850;
+      letter-spacing: -.8px;
+      color: #0b2a44;
+    }
+
+    .tl-live-hero-unit {
+      font-size: 13px;
+      font-weight: 650;
+      color: #64748b;
+      margin-left: 3px;
+    }
+
+    .tl-live-trend {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 5px 8px;
+      border-radius: 999px;
+      background: #eef6ff;
+      color: #155e9a;
+      white-space: nowrap;
+    }
+
+    .tl-live-trend.up { background:#ecfdf5; color:#047857; }
+    .tl-live-trend.down { background:#fff7ed; color:#c2410c; }
+    .tl-live-trend.stable { background:#f1f5f9; color:#475569; }
+
+    .tl-sparkline-wrap {
+      margin: 7px 0 8px;
+      padding: 6px 7px 4px;
+      border-radius: 11px;
+      background: #f8fafc;
+      border: 1px solid #edf2f6;
+    }
+
+    .tl-sparkline {
+      width: 100%;
+      height: 48px;
+      display: block;
+    }
+
+    .tl-sparkline-axis {
+      display:flex;
+      justify-content:space-between;
+      font-size:8px;
+      color:#94a3b8;
+      margin-top:2px;
+    }
+
+    .tl-water-chart-wrap {
+      margin: 8px 0 9px;
+      padding: 9px 9px 7px;
+      border-radius: 13px;
+      background: #f8fbfe;
+      border: 1px solid #e3edf5;
+    }
+    .tl-water-chart-title {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:8px;
+      margin-bottom:3px;
+      font-size:9px;
+      font-weight:800;
+      color:#52697c;
+      text-transform:uppercase;
+      letter-spacing:.25px;
+    }
+    .tl-water-chart-title strong {
+      font-size:10px;
+      color:#0b3153;
+      text-transform:none;
+      letter-spacing:0;
+    }
+    .tl-water-chart {
+      display:block;
+      width:100%;
+      height:112px;
+      overflow:visible;
+    }
+    .tl-water-chart .tl-chart-hover-point {
+      opacity:0;
+      cursor:crosshair;
+      transition:opacity .16s ease;
+    }
+    .tl-water-chart .tl-chart-hover-point:hover { opacity:1; }
+    .tl-water-chart .tl-chart-last {
+      filter:url(#tlWaterLastShadow);
+    }
+    .tl-water-chart .tl-chart-last-halo {
+      filter:url(#tlWaterLastShadow);
+    }
+    .tl-water-chart-foot {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:7px;
+      margin-top:1px;
+      font-size:8px;
+      color:#7b8d9b;
+    }
+    .tl-water-chart-foot span:first-child { color:#0284c7; font-weight:700; }
+    .tl-water-chart-foot span:nth-child(2) { color:#dc2626; }
+
+    .tl-level-gauge {
+      margin: 8px 0;
+      padding: 8px 9px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid #edf2f6;
+    }
+
+    .tl-level-gauge-track {
+      position:relative;
+      height:8px;
+      border-radius:999px;
+      background:linear-gradient(90deg,#dbeafe 0 55%,#dcfce7 55% 88%,#fee2e2 88% 100%);
+      overflow:visible;
+    }
+
+    .tl-level-gauge-fill {
+      position:absolute;
+      left:0; top:0; bottom:0;
+      border-radius:999px;
+      background:#0ea5e9;
+      max-width:100%;
+    }
+
+    .tl-level-marker {
+      position:absolute;
+      top:-3px;
+      width:2px;
+      height:14px;
+      background:#64748b;
+    }
+
+    .tl-level-gauge-legend {
+      display:flex;
+      justify-content:space-between;
+      gap:6px;
+      margin-top:5px;
+      font-size:8px;
+      color:#64748b;
+    }
+
+    .tl-popup-v3 .tl-live-grid {
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 5px;
+    }
+
+    .tl-popup-v3 .tl-live-item {
+      padding: 6px 7px;
+      border-radius: 10px;
+    }
+
+    .tl-weather-strip {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:5px;
+      padding:8px 9px;
+      border-radius:12px;
+      background:#f8fafc;
+      border:1px solid #e7eef4;
+      overflow:hidden;
+    }
+
+    .tl-weather-pill {
+      min-width:0;
+      flex:1;
+      text-align:center;
+      font-size:9px;
+      color:#52697c;
+      white-space:nowrap;
+    }
+
+    .tl-weather-pill strong {
+      display:block;
+      margin-top:2px;
+      font-size:10px;
+      color:#0b2a44;
+    }
+
+    .tl-popup-v3 .tl-popup-action-grid {
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+
+    .tl-popup-v3 .tl-popup-action {
+      min-height: 40px;
+      border-radius: 12px;
+    }
+
+    .tl-popup-v3 .tl-popup-action-refresh {
+      order: 0;
+      border-color: #10b981;
+      background: linear-gradient(180deg,#0ea875,#087f5b);
+      color:#fff;
+      box-shadow:0 4px 12px rgba(16,185,129,.18);
+    }
+
+    .tl-popup-v3 .tl-popup-action-google {
+      order: 1;
+      min-height: 36px;
+      background:#fff;
+      border-color:#b9d3ea;
+      color:#1a73e8;
+    }
+
+    .tl-popup-v3 .tl-popup-toggle {
+      margin-top: 2px;
+      background:#f1f6fa;
+      color:#155e9a;
+      border:1px solid #dce8f2;
+    }
+
+    .tl-popup-v3 .tl-live-card[data-tl-live="ready"] .tl-live-refresh {
+      display:none;
+    }
+
+
+    @media (max-width: 600px) {
+      .tl-popup-v3 {
+        width:min(360px,92vw);
+        max-height:65vh;
+      }
+      .tl-live-hero-value { font-size:27px; }
+      .tl-weather-pill { font-size:8px; }
+      .tl-weather-pill strong { font-size:9px; }
+    }
+
+
+    @media (max-width: 600px) {
+      .tl-popup-container {
+        max-width: 280px;
+        min-width: 220px;
+        border-radius: 16px;
+      }
+      .tl-popup-header {
+        padding: 12px 14px 10px;
+        gap: 10px;
+      }
+      .tl-popup-icon {
+        width: 34px;
+        height: 34px;
+        min-width: 34px;
+        font-size: 18px;
+        border-radius: 12px;
+      }
+      .tl-popup-name {
+        font-size: 13px;
+      }
+      .tl-popup-body {
+        padding: 10px 12px 12px;
+      }
+      .tl-popup-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+      }
+      .tl-popup-item {
+        padding: 6px 8px;
+      }
+      .tl-popup-item-value {
+        font-size: 11px;
+      }
+      .tl-popup-status {
+        padding: 8px 10px;
+        gap: 8px;
+      }
+      .tl-popup-status-text {
+        font-size: 12px;
+      }
+      .tl-popup-btn-google {
+        padding: 10px 0;
+        font-size: 12px;
+        border-radius: 12px;
+      }
+      .tl-popup-toggle {
+        font-size: 11px;
+        padding: 8px 0;
+      }
+      .tl-popup-detail-content {
+        font-size: 11px;
+        padding: 8px 10px;
+        max-height: 140px;
+      }
+      .tl-popup-footer {
+        font-size: 8px;
+        padding: 6px 12px 8px;
+      }
+    }
+    @media (max-width: 400px) {
+      .tl-popup-container {
+        max-width: 240px;
+        min-width: 180px;
+        border-radius: 14px;
+      }
+      .tl-popup-header {
+        padding: 10px 10px 8px;
+        gap: 8px;
+      }
+      .tl-popup-icon {
+        width: 28px;
+        height: 28px;
+        min-width: 28px;
+        font-size: 15px;
+      }
+      .tl-popup-name {
+        font-size: 12px;
+      }
+      .tl-popup-badge {
+        font-size: 8px;
+        padding: 1px 8px;
+      }
+      .tl-popup-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 4px;
+      }
+      .tl-popup-item {
+        padding: 4px 6px;
+      }
+      .tl-popup-item-value {
+        font-size: 10px;
+      }
+      .tl-popup-status {
+        padding: 6px 8px;
+      }
+      .tl-popup-status-text {
+        font-size: 11px;
+      }
+      .tl-popup-btn-google {
+        font-size: 11px;
+        padding: 8px 0;
+      }
+    }
+    .leaflet-popup-content-wrapper {
+      padding: 0 !important;
+      border-radius: 20px !important;
+      overflow: hidden;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.20) !important;
+    }
+    .leaflet-popup-content {
+      margin: 0 !important;
+      width: auto !important;
+      min-width: 180px;
+      max-width: 92vw !important;
+    }
+    .leaflet-popup-tip {
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+    /* Không để Leaflet ép Popup thành quá cao trên điện thoại.
+       Nội dung vẫn đầy đủ và cuộn ở .tl-popup-body. */
+    .leaflet-popup-content-wrapper {
+      max-height: min(70vh, 680px);
+    }
+
+    .leaflet-popup-content {
+      max-height: min(70vh, 680px);
+      overflow: hidden !important;
+    }
+
+    .tl-popup-v3 {
+      width: min(390px, 92vw);
+      max-width: 390px;
+      max-height: min(70vh, 680px);
+    }
+
+    .tl-popup-v3 .tl-popup-body {
+      min-height: 0;
+      max-height: calc(min(70vh, 680px) - 72px);
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+      scrollbar-color: #cbd5e1 transparent;
+    }
+
+    @media (max-width: 600px) {
+      .leaflet-popup-content-wrapper,
+      .leaflet-popup-content {
+        max-height: 68vh;
+      }
+
+      .tl-popup-v3 {
+        width: min(360px, 92vw);
+        max-width: 92vw;
+        max-height: 68vh;
+      }
+
+      .tl-popup-v3 .tl-popup-body {
+        max-height: calc(68vh - 68px);
+        padding: 9px 10px 11px;
+      }
+
+      .tl-reservoir-card {
+        padding: 8px;
+        border-radius: 13px;
+      }
+
+      .tl-reservoir-item {
+        padding: 7px 8px;
+      }
+
+      .tl-reservoir-value {
+        font-size: 15px;
+      }
+
+      .tl-reservoir-unit {
+        font-size: 8px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .tl-popup-v3 {
+        width: 92vw;
+        max-width: 92vw;
+      }
+
+      .tl-popup-v3 .tl-popup-body {
+        max-height: calc(66vh - 64px);
+      }
+
+      .tl-reservoir-grid {
+        gap: 5px;
+      }
+
+      .tl-reservoir-value {
+        font-size: 14px;
+      }
+    }
+#mapAiPanel .tl-six-icon.ho{background:#1683ff}
+#mapAiPanel .tl-six-icon.tram{background:#16a6d9}
+#mapAiPanel .tl-six-icon.dap{background:#ff7a00}
+#mapAiPanel .tl-six-icon.cong{background:#8e44ad}
+#mapAiPanel .tl-six-icon.area{background:#22a06b}
+#mapAiPanel .tl-six-icon-line.kenh{background:#28c7a0}

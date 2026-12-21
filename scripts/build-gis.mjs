@@ -6,7 +6,7 @@ import { DOMParser } from '@xmldom/xmldom';
 const ROOT = process.cwd();
 const kmzPath = path.join(ROOT, 'gis_master', 'master.kmz');
 const outPath = path.join(ROOT, 'gis', 'master.geojson');
-const NS = 'http://www.opengis.net/kml/2.2';
+const KML_GEOMETRY_TAGS = new Set(['Point', 'LineString', 'Polygon', 'MultiGeometry']);
 
 function childrenByTag(node, tag) {
   const all = node?.getElementsByTagName?.(tag) || [];
@@ -27,9 +27,11 @@ function coordinates(raw) {
   for (const token of String(raw || '').trim().split(/\s+/)) {
     if (!token) continue;
     const a = token.split(',');
-    if (a.length < 2) continue;
+    if (a.length < 2 || a[0] === '' || a[1] === '') throw new Error('Thiếu kinh độ hoặc vĩ độ.');
     const x = Number(a[0]), y = Number(a[1]);
-    if (!Number.isFinite(x) || !Number.isFinite(y)) continue;
+    if (!Number.isFinite(x) || !Number.isFinite(y) || Math.abs(x) > 180 || Math.abs(y) > 90) {
+      throw new Error('Kinh độ hoặc vĩ độ không hợp lệ.');
+    }
     const z = a.length > 2 && a[2] !== '' ? Number(a[2]) : null;
     out.push(z != null && Number.isFinite(z) ? [x,y,z] : [x,y]);
   }
@@ -60,7 +62,7 @@ function geometry(node) {
     for (const c of Array.from(node.childNodes || [])) {
       if (c.nodeType !== 1) continue;
       const ct=c.localName || c.nodeName.split(':').pop();
-      if (['Point','LineString','Polygon','MultiGeometry'].includes(ct)) {
+      if (KML_GEOMETRY_TAGS.has(ct)) {
         const g=geometry(c); if (g) gs.push(g);
       }
     }
@@ -68,6 +70,22 @@ function geometry(node) {
   }
   return null;
 }
+function validGeometry(geom) {
+  if (!geom) return false;
+  switch (geom.type) {
+    case 'Point':
+      return geom.coordinates.length >= 2;
+    case 'LineString':
+      return geom.coordinates.length >= 2;
+    case 'Polygon':
+      return geom.coordinates.length > 0 && geom.coordinates.every(ring => ring.length >= 4);
+    case 'GeometryCollection':
+      return geom.geometries.length > 0 && geom.geometries.every(validGeometry);
+    default:
+      return false;
+  }
+}
+
 function styleProps(style) {
   const p={};
   if (!style) return p;
@@ -93,11 +111,21 @@ function styleProps(style) {
 }
 
 const buf = await fs.readFile(kmzPath);
-const zip = await JSZip.loadAsync(buf);
+const zip = await JSZip.loadAsync(buf, { checkCRC32: true });
 const kmlName = Object.keys(zip.files).find(n => /\.kml$/i.test(n) && !zip.files[n].dir);
 if (!kmlName) throw new Error('Không tìm thấy file KML bên trong master.kmz');
 const xml = await zip.files[kmlName].async('string');
-const doc = new DOMParser().parseFromString(xml, 'text/xml');
+const parserErrors = [];
+const doc = new DOMParser({
+  errorHandler: {
+    warning: message => parserErrors.push(message),
+    error: message => parserErrors.push(message),
+    fatalError: message => parserErrors.push(message)
+  }
+}).parseFromString(xml, 'text/xml');
+if (parserErrors.length || doc.documentElement?.localName !== 'kml') {
+  throw new Error('KML không hợp lệ: ' + (parserErrors[0] || 'thiếu phần tử gốc kml.'));
+}
 
 const styles = new Map();
 for (const s of childrenByTag(doc,'Style')) {
@@ -115,8 +143,11 @@ for (const sm of childrenByTag(doc,'StyleMap')) {
   if (normal) styleMaps.set('#'+id,normal);
 }
 
-const features=[];
-for (const pm of childrenByTag(doc,'Placemark')) {
+const placemarks = childrenByTag(doc, 'Placemark');
+if (!placemarks.length) throw new Error('KML không chứa Placemark.');
+const features = [];
+let unlocatedCount = 0;
+for (const [index, pm] of placemarks.entries()) {
   const p={};
   const name=text(pm,'name'), desc=text(pm,'description'), styleUrl=text(pm,'styleUrl'), vis=text(pm,'visibility');
   if (name) { p.name=name; p.Name=name; p.NAME=name; }
@@ -124,17 +155,39 @@ for (const pm of childrenByTag(doc,'Placemark')) {
   if (styleUrl) p.styleUrl=styleUrl;
   Object.assign(p, styles.get(styleMaps.get(styleUrl) || styleUrl) || {});
   if (vis) p.visibility=/^\d+$/.test(vis) ? Number(vis) : vis;
-  let g=null;
-  for (const c of Array.from(pm.childNodes || [])) {
-    if (c.nodeType !== 1) continue;
-    const tag=c.localName || c.nodeName.split(':').pop();
-    if (['Point','LineString','Polygon','MultiGeometry'].includes(tag)) { g=geometry(c); break; }
+  const geometryNode = Array.from(pm.childNodes).find(
+    child => child.nodeType === 1 && KML_GEOMETRY_TAGS.has(child.localName)
+  );
+  const label = `Placemark #${index + 1} (${name || 'không tên'})`;
+  if (geometryNode?.localName === 'LineString' && !text(geometryNode, 'coordinates')) {
+    // Some source files contain an empty line template with no position to plot.
+    unlocatedCount++;
+    console.warn(`${label}: LineString không có tọa độ, bỏ qua khi dựng bản đồ.`);
+    continue;
   }
-  if (!g) continue;
-  features.push({type:'Feature',properties:p,geometry:g});
+  let geom;
+  try {
+    geom = geometry(geometryNode);
+  } catch (error) {
+    throw new Error(`${label}: ${error.message}`, { cause: error });
+  }
+  if (!validGeometry(geom)) throw new Error(`${label}: hình học không hợp lệ.`);
+  features.push({ type: 'Feature', properties: p, geometry: geom });
 }
 
-const output={type:'FeatureCollection',features,metadata:{source:'gis_master/master.kmz',builtAt:new Date().toISOString(),featureCount:features.length,conversion:'KML Placemark-preserving converter v12'}};
-await fs.mkdir(path.dirname(outPath),{recursive:true});
+if (!features.length) throw new Error('KML không có đối tượng nào có thể hiển thị.');
+
+const output = {
+  type: 'FeatureCollection',
+  features,
+  metadata: {
+    source: 'gis_master/master.kmz',
+    featureCount: features.length,
+    sourcePlacemarkCount: placemarks.length,
+    unlocatedCount,
+    conversion: 'KML Placemark-preserving converter v13'
+  }
+};
+await fs.mkdir(path.dirname(outPath), { recursive: true });
 await fs.writeFile(outPath, JSON.stringify(output));
-console.log(`GIS V12 build complete: ${features.length} Placemark features -> ${path.relative(ROOT,outPath)}`);
+console.log(`GIS build complete: ${features.length}/${placemarks.length} Placemark features (${unlocatedCount} không có tọa độ) -> ${path.relative(ROOT, outPath)}`);

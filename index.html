@@ -3094,14 +3094,21 @@ function tlWaterLevelChart(points, currentValue, mndbt) {
       // Không phụ thuộc Render, Technical API hay Cache API của trình duyệt.
       // =========================================================
       const GIS_DATA_URL = new URL('/gis/master.geojson', window.location.origin).href;
-      const GIS_EXPECTED_MIN_FEATURES = 15000;
 
       function tlNormalizeGISPayload(payload) {
-        if (payload && payload.success && payload.geojson) return payload;
-        if (payload && payload.type === 'FeatureCollection' && Array.isArray(payload.features)) {
-          return { success: true, geojson: payload };
+        const wrapped = payload?.success === true && payload.geojson;
+        const geojson = wrapped || payload;
+        if (geojson?.type !== 'FeatureCollection' || !Array.isArray(geojson.features) || !geojson.features.length) {
+          throw new Error('GeoJSON không hợp lệ hoặc không có đối tượng.');
         }
-        throw new Error('Dữ liệu GeoJSON không hợp lệ.');
+        const expected = geojson.metadata?.featureCount;
+        if (expected !== undefined && expected !== geojson.features.length) {
+          throw new Error('Số đối tượng GeoJSON không khớp với thông tin trong file.');
+        }
+        if (geojson.features.some(f => f?.type !== 'Feature' || !f.geometry?.type)) {
+          throw new Error('GeoJSON có đối tượng thiếu dữ liệu hình học.');
+        }
+        return wrapped ? payload : { success: true, geojson };
       }
 
       async function tlFetchGISFast() {
@@ -3110,7 +3117,7 @@ function tlWaterLevelChart(points, currentValue, mndbt) {
         try {
           mapAiStatus.style.display = 'block';
           mapAiStatus.textContent = 'Đang tải dữ liệu GIS thủy lợi...';
-          const response = await fetch(GIS_DATA_URL + '?v=12', {
+          const response = await fetch(GIS_DATA_URL + '?v=13', {
             method: 'GET',
             cache: 'no-store',
             mode: 'cors',
@@ -3128,10 +3135,7 @@ function tlWaterLevelChart(points, currentValue, mndbt) {
           catch (e) { throw new Error('GeoJSON không parse được: ' + e.message); }
           const result = tlNormalizeGISPayload(payload);
           const count = result.geojson.features.length;
-          if (count < GIS_EXPECTED_MIN_FEATURES) {
-            throw new Error('GeoJSON thiếu dữ liệu: chỉ có ' + count.toLocaleString('vi-VN') + ' đối tượng, cần tối thiểu ' + GIS_EXPECTED_MIN_FEATURES.toLocaleString('vi-VN') + '.');
-          }
-          console.log('[GIS V12] Loaded:', { url: GIS_DATA_URL, contentType, bytes: text.length, features: count });
+          console.log('[GIS] Loaded:', { url: GIS_DATA_URL, contentType, bytes: text.length, features: count });
           return result;
         } finally {
           clearTimeout(timeout);

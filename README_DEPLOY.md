@@ -1,4 +1,4 @@
-# Bản đồ Thủy lợi — V12
+# Bản đồ Thủy lợi
 
 ## Mục tiêu
 - Giữ nguyên giao diện và logic Bản đồ Thủy lợi hiện có.
@@ -8,16 +8,10 @@
 - Hiển thị đầy đủ Placemark từ `master.kmz`, gồm Point, LineString, Polygon và MultiGeometry.
 
 ## Dữ liệu GIS
-Nguồn `gis_master/master.kmz` có 15.197 Placemark. V12 chuyển trực tiếp từng Placemark thành một GeoJSON Feature, giữ cả 9 Polygon và 4 GeometryCollection.
+Nguồn dùng để build là `gis_master/master.kmz`. Mỗi Placemark có hình học hợp lệ sinh một GeoJSON Feature, kể cả Polygon và MultiGeometry. Placemark dạng đường rỗng vẫn giữ trong KMZ và được ghi nhận trong log build.
 
 ## Cloudflare Workers Static Assets
-`wrangler.toml` dùng:
-
-```toml
-[assets]
-directory = "."
-not_found_handling = "single-page-application"
-```
+`wrangler.jsonc` đặt thư mục assets là `.`.
 
 Không tạo thư mục `public/`. Khi deploy phải có ít nhất:
 - `index.html`
@@ -31,4 +25,6 @@ npm install
 npm run build
 ```
 
-Sau đó kiểm tra `gis/master.geojson` có khoảng 15.197 features trước khi deploy.
+Build kiểm tra file KMZ, cú pháp KML và hình học của từng Placemark. Kết quả ghi số Placemark gốc, số đường rỗng và số Feature tạo được vào `metadata`. Ứng dụng đối chiếu `metadata.featureCount` với số Feature đã nhận.
+
+Commit cả `gis_master/master.kmz` và `gis/master.geojson` để bản deploy tĩnh dùng cùng dữ liệu với Vercel. Vercel tự chạy `npm run build` trong quá trình deploy.
